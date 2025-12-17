@@ -82,7 +82,7 @@ const checkRequest = (req, res, next) => {
 app.use(checkRequest);
 
 // To store files or images
-app.use('/media', express.static(path.join(__dirname, 'media')));
+// app.use('/media', express.static(path.join(__dirname, 'media'))); // For local storage
 
 //Environment Variables
 const PORT = process.env.PORT || 8010;

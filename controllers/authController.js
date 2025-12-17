@@ -40,7 +40,11 @@ const signUp = async (req, res) => {
         if (existingUser) {
             return res.status(400).json({ status: false, message: "User already exists" });
         }
-
+        if(req.file && req.file.path){
+            newUser.photo = req.file.path;
+        } else {
+            newUser.photo = "";
+        }
         const hashedPassword = await bcrypt.hash(newUser.pwd, 10);
         newUser.pwd = hashedPassword;
         newUser.c_on = new Date();
