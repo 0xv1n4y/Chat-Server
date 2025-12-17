@@ -1,20 +1,24 @@
 const express = require('express');
 const authController = require('../controllers/authController');
 const multer = require("multer");
+const {storage} = require('../config/cloudinary');
 
 const router = express.Router();
 
-const storage = multer.diskStorage({
-    destination: function ( req, file, cb) {
-        cb(null, 'media/users/');
-    },
-    filename:  function(req, file, cb) {
-        cb(null, file.originalname);
-    }
-});
+// const storage = multer.diskStorage({
+//     destination: function ( req, file, cb) {
+//         cb(null, 'media/users/');
+//     },
+//     filename:  function(req, file, cb) {
+//         cb(null, file.originalname);
+//     }
+// });
 
 // Create multer instance
-const upload = multer({ storage: storage });
+// const upload = multer({ storage: storage }); //Local
+
+const upload = multer({ storage }); //Production (Cloudinary)
+
 
 router.post('/login', authController.login);
 router.post('/newuser/add', upload.single('image'), authController.signUp);
