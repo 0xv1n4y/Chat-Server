@@ -36,8 +36,8 @@ const checkRequest = (req, res, next) => {
     if (req.method === 'OPTIONS') {
         if (origin && domainsArray.some(domain => origin.toLowerCase().endsWith(domain))) {
             res.header('Access-Control-Allow-Origin', origin);
-            res.header('Access-Control-Allow-Methods', 'GET, POST, PUT');
-            res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization'); //Production Fix
+            res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+            res.header('Access-Control-Allow-Headers',  'Content-Type, Authorization, X-Requested-With'); //Production Fix
             res.header('Access-Control-Allow-Credentials', 'true');
             return res.sendStatus(204); // No Content
         } else {
@@ -107,7 +107,7 @@ app.use('/api/v1', groupRoute);
     cors: {
         origin: [
             "http://localhost:3000",
-            "https://chat-client-93ed5t22z-vinays-projects-604bfe71.vercel.app"
+            "https://chat-client-orcin.vercel.app"
         ],
         credentials: true
         },
